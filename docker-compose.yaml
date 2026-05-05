@@ -1,0 +1,54 @@
+name: simple-ml-hub
+
+services:
+  perceptron-based-models:
+    build:
+      context: .
+      dockerfile: apps/perceptron-based-models/Dockerfile
+    image: simple-ml-hub/perceptron-based-models
+    ports:
+      - "${PERCEPTRON_BASED_MODELS_PORT:-3010}:3010"
+    env_file:
+      - .env
+    networks:
+      - ml-network
+
+  associative-memory-models:
+    build:
+      context: .
+      dockerfile: apps/associative-memory-models/Dockerfile
+    image: simple-ml-hub/associative-memory-models
+    ports:
+      - "${ASSOCIATIVE_MEMORY_MODELS_PORT:-3020}:3020"
+    env_file:
+      - .env
+    networks:
+      - ml-network
+
+  genetic-algorithms:
+    build:
+      context: .
+      dockerfile: apps/genetic-algorithms/Dockerfile
+    image: simple-ml-hub/genetic-algorithms
+    ports:
+      - "${GENETIC_ALGORITHMS_PORT:-3030}:3030"
+    env_file:
+      - .env
+    networks:
+      - ml-network
+
+  intelligent-agents:
+    build:
+      context: .
+      dockerfile: apps/intelligent-agents/Dockerfile
+    image: simple-ml-hub/intelligent-agents
+    ports:
+      - "${INTELLIGENT_AGENTS_PORT:-3040}:3040"
+    env_file:
+      - .env
+    networks:
+      - ml-network
+
+networks:
+  ml-network:
+    driver: bridge
