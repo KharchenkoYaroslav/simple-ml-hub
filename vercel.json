@@ -1,0 +1,37 @@
+{
+  "buildCommand": "npx nx build client",
+  "outputDirectory": "dist/apps/client",
+  "rewrites": [
+    {
+      "source": "/api/supervised-learning/:path*",
+      "destination": "https://perceptron-based-models.onrender.com/api/supervised-learning/:path*"
+    },
+    {
+      "source": "/api/continuous-hopfield/:path*",
+      "destination": "https://associative-memory-models.onrender.com/api/continuous-hopfield/:path*"
+    },
+    {
+      "source": "/api/tsp/:path*",
+      "destination": "https://genetic-algorithms.onrender.com/api/tsp/:path*"
+    },
+    {
+      "source": "/api/q-learning/:path*",
+      "destination": "https://intelligent-agents-2923.onrender.com/api/q-learning/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Credentials", "value": "true" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "GET,POST,OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version" }
+      ]
+    }
+  ]
+}
