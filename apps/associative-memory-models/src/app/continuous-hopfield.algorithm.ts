@@ -28,16 +28,14 @@ export function* continuousHopfieldRecall(
 
   let currentState = [...inputPattern];
 
-  const maxIterations = 150; // Збільшіть кількість ітерацій, оскільки кроки тепер менші
+  const maxIterations = 150; 
   const epsilon = 0.01;
 
   for (let iter = 0; iter < maxIterations; iter++) {
-    // 1. Нормалізація значень, щоб Softmax працював м'якше
     const similarities = memories.map(memory => dotProduct(currentState, memory));
     const scaledSimilarities = similarities.map(s => (s / N) * beta);
     const weights = softmax(scaledSimilarities);
 
-    // 2. Обчислення "цільового" стану (атрактора)
     const targetState = new Array(N).fill(0);
     for (let i = 0; i < memories.length; i++) {
       for (let j = 0; j < N; j++) {
@@ -45,7 +43,6 @@ export function* continuousHopfieldRecall(
       }
     }
 
-    // 3. Плавне оновлення стану за рівнянням Ейлера
     const newState = new Array(N).fill(0);
     let maxDiff = 0;
     for (let j = 0; j < N; j++) {
